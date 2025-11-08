@@ -1,0 +1,60 @@
+<!-- Standards LoL -->
+<section>
+  <h2>[ Hello Triangle ]</h2>
+  <h1>Shaders</h1>
+</section>
+
+<section data-state="codewgsl">
+shader.wgsl
+
+<div class="container">
+<div class="col3">
+
+<pre style="font-size: 0.45em"><code data-trim class="language-rust" data-line-numbers="1-11|13-20|22-32">
+struct VertexInput
+{
+    @location(0) position : vec4f,
+    @location(1) color : vec4f,
+};
+
+struct VertexOut
+{
+    @builtin(position) position : vec4f,
+    @location(0) color : vec4f,
+};
+
+@vertex
+fn vertex_main(input : VertexInput) -> VertexOut
+{
+    var output : VertexOut;
+    output.position = input.position;
+    output.color = input.color;
+    return output;
+}
+
+struct FragOut {
+    @location(0) color : vec4f,
+};
+
+@fragment
+fn fragment_main(fragIn : VertexOut) -> FragOut
+{
+    var output : FragOut;
+    output.color = fragIn.color;
+    return output;
+}
+</code></pre>
+
+</div>
+
+<div class="col2">
+  <canvas style="width: 100%; height: 100%;"></canvas>
+  <script type="module">
+    import { triangle } from "./triangle.js";
+    triangle("codewgsl");
+  </script>
+</div>
+
+</div>
+
+</section>

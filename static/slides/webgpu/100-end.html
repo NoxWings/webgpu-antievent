@@ -1,0 +1,116 @@
+<section>
+    <h2 class="title breadcrumb">Ways to use WebGPU</h2>
+    <ul>
+        <li><span class="hint">Web</span>
+            <ul class="fragment">
+                <li>JavaScript</li>
+                <li>WebAssembly
+                    <ul class="fragment">
+                        <li class="sub-list subtle">Directly translated via emscripten own webgpu header</li>
+                        <li class="sub-list subtle">Using of the the native engines and cross compiling them</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><span class="hint">Native</span>
+            <ul class="fragment" style="list-style-type: none">
+                <li style="position: relative; line-height: 2em;"><img src="media/dawn_logo_notext.png" height="100px"
+                        style="position: absolute;left: -80px;top: -15px;"> Dawn <span class="sub-list subtle">- Chrome
+                        implementation in C++</span></li>
+                <li style="position: relative; line-height: 2em;"><img src="media/wgpu_logo.png" height="100px"
+                        style="position: absolute;left: -80px;top: -15px;"> wgpu <span class="sub-list subtle">- Firefox
+                        implementation in Rust</span></li>
+            </ul>
+        </li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">WebGPU, what's next?</h2>
+
+    <ul>
+        <li class="fragment">WGSL ➤ WESL <span class="sub-list subtle" style="font-style: italic;">- WGSL Extended Shading Language</span></li>
+        <li class="fragment">GPU driven rendering <span class="sub-list subtle" style="font-style: italic;">- via Multi-draw indirect</span></li>
+        <li class="fragment">Bindless* <span class="sub-list subtle" style="font-style: italic;">- Flexible "binding" model, almost required for RT</span></li>
+        <li class="fragment">64-bit atomics <span class="sub-list subtle" style="font-style: italic;">- Needed for "software rasterizer"</span></li>
+        <li class="fragment">Improvements for ML</li>
+        <li class="fragment">Canvas2D interop</li>
+        <li class="fragment">Chrome new UI renderer <span class="sub-list" style="font-style: italic; color: #777">- Skia Graphite (Dawn)</span></li>
+    </ul>
+
+    <aside class="notes">
+        <li>WESL <span class="sub-list" style="font-style: italic; color: #777">- WGSL Extended Shading Language</span>
+            <ul>
+                <li>Modules via #include, import</li>
+                <li>Conditional compilation</li>
+                <li>Constant replacement</li>
+            </ul>
+        </li>
+        <li>No <span class="hint">push constants</span> (Vulkan) / root constants (DX12) -- GPU driven rendering <span class="sub-list" style="font-style: italic; color: #777">- via Multi-draw indirect</span></li>
+        <li>Bindless</li>
+        <li>Improvements for ML
+            <ul class="sub-list">
+                <li>Wave Ops + Fixed matrix ops</li>
+                <li>Texel buffers</li>
+                <li>UMA Buffer mapping improvements, reducing data copies and with better upload perf</li>
+            </ul>
+        </li>
+        <li>Canvas2D interop <ul><li>Create text on canvas and use it on WebGPU</li></ul>
+        </li>
+        <li class="fragment">Skia Ganesh -> Skia Graphite <span class="sub-list" style="font-style: italic; color: #777">- Chrome own UI renderer using WebGPU Dawn instead of ANGLE (Almost Native Graphics Layer Engine)</span></li>
+
+    </aside>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">WebGPU, what's next? (still missing)</h2>
+    <ul>
+        <li class="fragment">Still no HW Ray Tracing ☹</li>
+        <li class="fragment">Still lacking control over swapchain ☹</li>
+        <li class="fragment">No mesh shaders ☹</li>
+        <li class="fragment">No plans for full bindless model ☹</li>
+    </ul>
+    <aside class="notes">
+        <ul>
+            <li>No control over <span class="hint">swapchain</span> <span class="sub-list">(only access to current image)</span>
+                <ul class="sub-list">
+                    <li>WebGPU returns a different GPUTexture each time even for the same underlying image</li>
+                    <li>This leads to inability to properly cache views & bindgroups</li>
+                    <li>No control over frames in flight</li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Ecosystem - useful libraries</h2>
+    <ul>
+        <li>wgsl-struct-buffer - <span class="sub-list subtle"> Buffer layout helpers</span></li>
+        <li>wgpu-matrix - <span class="sub-list subtle"> Math library</span></li>
+        <li>dat-gui - <span class="sub-list subtle"> Quick useful html UI for testing</span></li>
+        <li>@mori2003/jsimgui - <span class="sub-list subtle"> ImGUI bindings</span></li>
+        <li>@gltf-transform - <span class="sub-list subtle"> Engine agnostic GLTF loader</span></li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Ecosystem - tutorials/resources</h2>
+    <ul style="line-height: 1.2em; font-size: 0.92em;">
+        <li>Spec - https://www.w3.org/TR/webgpu/</li>
+        <li>JS
+            <ul>
+                <li>https://webgpufundamentals.org/</li>
+                <li>https://codelabs.developers.google.com/your-first-webgpu-app</li>
+                <li>https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API</li>
+            </ul>
+        </li>
+        <li>
+            C++
+            <ul>
+                <li>https://eliemichel.github.io/LearnWebGPU/</li>
+                <li>https://developer.chrome.com/docs/web-platform/webgpu/build-app</li>
+            </ul>
+        </li>
+    </ul>
+</section>

@@ -1,0 +1,298 @@
+<section>
+    <h1>Thank you!</h1>
+    <h2>Questions?</h2>
+</section>
+
+
+<!-- <section>
+    <h1 class="hint">AWESOME !!</h1>
+    <h3 class="fragment show-current">We are already 80% there</h3>
+    <h3 class="fragment show-current">We have seen the most important part</h3>
+    <h3 class="fragment show-current">Now we just need the other 80%</h3>
+
+</section>
+
+<section>
+    <h1>Binding groups</h1>
+    <h2 class="subtle">Sending other data to the GPU</h2>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Issues</h2>
+    <div class="container">
+        <div class="col1"></div>
+        <div class="col3">
+            <h4>Memory Mapping</h4>
+            <p style="font-size: 0.8em;">JavaScript has <span class="hint">no Struct</span> or <br> manual memory layout* <br>
+            </p>
+            <pre><code style="font-size: 1.4em; line-height: 1em;" class="language-cpp">
+            // C++
+            struct Data {
+                int   data1;
+                float data2;
+            };
+            </code></pre>
+        </div>
+        <div class="col1"></div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Memory Mapping</h2>
+    <ul>
+        <li>JS has no manual memory layout management* (no structs etc)</li>
+        <li>We have to use TypedArrays (Float32Array etc.)</li>
+        <li>Using them directly is tedious</li>
+        <li>How do you mix different data types, floats, int, bool etc. ?</li>
+    </ul>
+</section>
+
+<section data-auto-animate>
+    <h2 class="title breadcrumb">Issues</h2>
+    <div class="container">
+        <div class="col1"></div>
+        <div class="col3">
+            <h4>Memory Layouts & Alignment</h4>
+            <p style="font-size: 0.8em;">Basically alignment rules for each data type <br> Layout rules are a Pain In The Ass</p>
+            <pre data-id="struct_padding"><code style="font-size: 1.4em; line-height: 1em;" class="language-cpp">
+            // C++
+            struct Data {
+                vec3 data1;
+                vec4 data2;
+            };
+            </code></pre>
+        </div>
+        <div class="col1"></div>
+    </div>
+    </div>
+</section>
+<section data-auto-animate>
+    <h2 class="title breadcrumb">Issues</h2>
+    <div class="container">
+        <div class="col1"></div>
+        <div class="col3">
+            <h4>Memory Layouts & Alignment</h4>
+            <p style="font-size: 0.8em;">Basically alignment rules for each data type <br> Layout rules are a Pain In The Ass</p>
+            <pre data-id="struct_padding"><code style="font-size: 1.4em; line-height: 1em;" class="language-cpp">
+            // C++
+            struct Data {
+                vec3 data1;
+                int  padding;
+                vec4 data2;
+            };
+            </code></pre>
+        </div>
+        <div class="col1"></div>
+    </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Memory Layouts</h2>
+    <ul>
+        <li>Layouts are a <i><b>fucking</b></i> Pain In The Ass</li>
+        <li>Mostly <span class="hint">std430</span> rules</li>
+        <li>That is for all buffers except Uniform
+            <ul>
+                <li><span class="hint">Arrays</span> and <span class="hint">Structs</span> are forced to be <span
+                        class="hint">aligned to 16 bytes</span>.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <aside class="notes">
+        <p>
+            There are different "address spaces".
+            Rules are slightly different for Uniform and Storage.
+            Storage buffer and other buffers use std430.
+            Uniform buffers enforce 16 byte alignment.
+        </p>
+        <p>
+            But unifom buffers with dynamic offset are 256 byte aligned!
+        </p>
+    </aside>
+</section>
+
+<section>
+    <h2 class="title breadcrumb">Advice</h2>
+    <ul>
+        <li>Simple rule of thumb:
+            <ul>
+                <li>Align everything to 16 bytes (vec4f)</li>
+            </ul>
+        </li>
+        <li class="fragment">Add manual padding</li>
+        <li class="fragment">Use a library like wgsl-struct-buffer</li>
+        <li class="fragment">Or use an online tool <br>
+            <a style="font-size: 0.7em;"
+                href="https://webgpufundamentals.org/webgpu/lessons/resources/wgsl-offset-computer.html">https://webgpufundamentals.org/webgpu/lessons/resources/wgsl-offset-computer.html</a>
+        </li>
+    </ul>
+</section>
+
+<section>
+    <div class="r-stack">
+        <div class="container">
+            <div class="col1">
+                C++
+                <pre><code data-trim class="language-cpp">
+                    struct CameraData {
+                        Mat4 viewMatrix;
+                        Mat4 projectionMatrix;
+                    };
+                    struct LightData {
+                        Vec4 position;
+                        Vec4 color;
+                    };
+                    struct ConstantData {
+                        CameraData camera;
+                        LightData mainLight;
+                        LightData secondaryLight;
+                    };
+                </code></pre>
+
+                <pre><code data-trim class="language-js">
+                    ConstantData data;
+                    data.camera.viewMatrix = ...;
+                    data.camera.projectionMatrix = ...;
+                    data.secondaryLight.color = ...;
+                </code></pre>
+
+            </div>
+            <div class="col1">
+                Javascript
+                <pre><code data-trim class="language-js">
+                const constantDataValues = new ArrayBuffer(192);
+                const constantDataViews = {
+                    camera: {
+                        viewMatrix: new Float32Array(constantDataValues, 0, 16),
+                        projectionMatrix: new Float32Array(constantDataValues, 64, 16),
+                    },
+                    mainLight: {
+                        position: new Float32Array(constantDataValues, 128, 4),
+                        color: new Float32Array(constantDataValues, 144, 4),
+                    },
+                    secondaryLight: {
+                        position: new Float32Array(constantDataValues, 160, 4),
+                        color: new Float32Array(constantDataValues, 176, 4),
+                    },
+                };
+                </code></pre>
+                <pre><code data-trim class="language-js">
+                    constantDataViews.camera.viewMatrix.set([...]);
+                    constantDataViews.camera.projectionMatrix.set([...]);
+                    constantDataViews.secondaryLight.color.set([...]);
+                </code></pre>
+            </div>
+        </div>
+        <div>
+            <img src="./media/poop.webp" class="fragment fade-down">
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="col1">
+            C++
+            <pre><code data-trim class="language-cpp">
+                struct CameraData {
+                    Mat4 viewMatrix;
+                    Mat4 projectionMatrix;
+                };
+                struct LightData {
+                    Vec4 position;
+                    Vec4 color;
+                };
+                struct ConstantData {
+                    CameraData camera;
+                    LightData mainLight;
+                    LightData secondaryLight;
+                };
+            </code></pre>
+            <pre><code data-trim class="language-js">
+                ConstantData data;
+                data.camera.viewMatrix = ...;
+                data.camera.projectionMatrix = ...;
+                data.secondaryLight.color = ...;
+            </code></pre>
+        </div>
+        <div class="col1">
+            Javascript
+            <pre><code data-trim class="language-js">
+                const constantLayout = new MemoryLayout()
+                    .addMat4("cameraViewMatrix")
+                    .addMat4("cameraProjectionMatrix")
+                    .addVec4("mainLightPosition")
+                    .addVec4("mainLightColor")
+                    .addVec4("secondaryLightPosition")
+                    .addVec4("secondaryLightColor");
+            </code></pre>
+            <pre><code data-trim class="language-js">
+                const data = new MemoryStruct(constantLayout);
+                data.cameraViewMatrix.set([...]);
+                data.cameraProjectionMatrix.set([...]);
+                data.secondaryLightColor.set([...]);
+            </code></pre>
+        </div>
+    </div>
+</section>
+
+<section data-auto-animate>
+    <pre data-id="memoryCode"><code data-trim class="language-js" data-line-numbers="1,6-10">
+        class MemoryLayout {
+            constructor() {
+                ...
+            }
+
+            addBool(name)  { return this.addMember(name, UInt32Array, 1); }
+            addInt(name)   { return this.addMember(name, Int32Array, 1); }
+            addFloat(name) { return this.addMember(name, Float32Array, 1); }
+            addVec4(name)  { return this.addMember(name, Float32Array, 4); }
+            addMat4(name)  { return this.addMember(name, Float32Array, 16); }
+
+            addMember(name, view, length) {
+                ...
+            }
+        }
+    </code></pre>
+</section>
+
+<section data-auto-animate>
+    <pre data-id="memoryCode"><code data-trim class="language-js" data-line-numbers="2-12">
+        class MemoryLayout {
+            constructor() {
+                this.byteSize = 0;
+                this.members = [];
+            }
+
+            addMember(name, view, length) {
+                const byteOffset = this.byteSize;
+                this.members.push({ name, view, byteOffset, length });
+                this.byteSize += view.BYTES_PER_ELEMENT * length;
+                return this;
+            }
+        }
+    </code></pre>
+</section>
+
+
+<section>
+    <pre><code data-trim class="language-js" data-line-numbers>
+        class MemoryStruct {
+            constructor(layout) {
+                this._layout = layout;
+                this._data = new ArrayBuffer(layout.byteSize);
+
+                for (const member of layout.members) {
+                    //                  new Float32Array(...
+                    this[member.name] = new member.view(
+                        this._data,         // backing js buffer
+                        member.byteOffset,  // offset in byte where set the "view"
+                        member.length       // how many *elements* of the TypedBuffer
+                    );
+                }
+            }
+        }
+    </code></pre>
+</section> -->

@@ -1,0 +1,203 @@
+<section data-auto-animate>
+    <h1 data-id="mainc">Main Concepts</h1>
+</section>
+
+<section data-auto-animate>
+    <h1 data-id="mainc" class="title breadcrumb big">Main Concepts</h1>
+    <ul style="position: inherit; left: 25%;" class="bigger-bullets">
+        <li class="fragment fade-in-then-semi-out custom highlight-current">Device</li>
+        <li class="fragment fade-in-then-semi-out custom highlight-current">Buffer / Texture</li>
+        <li class="fragment fade-in-then-semi-out custom highlight-current">Shader Modules</li>
+        <li class="fragment fade-in-then-semi-out custom highlight-current">BindGroups</li>
+        <li class="fragment fade-in-then-semi-out custom highlight-current">Pipelines</li>
+        <li class="fragment fade-in-then-semi-out custom highlight-current">CommandEncoder</li>
+    </ul>
+</section>
+
+<section data-auto-animate>
+    <h1 data-id="mainc" class="title breadcrumb big">Main Concepts</h1>
+    <ul style="position: inherit; left: 25%; font-size: 1.2em; font-weight: normal;">
+        <li>Device</li>
+        <li>Buffer / Texture</li>
+        <li>Shader Modules</li>
+        <li>BindGroups</li>
+        <li>Pipelines</li>
+        <li>CommandEncoder</li>
+    </ul>
+</section>
+
+<section>
+    <table data-id="comparison">
+        <thead>
+            <tr>
+                <th>Concept / Abstraction</th>
+                <th>WebGL</th>
+                <th>WebGPU</th>
+                <th>Vulkan</th>
+            </tr>
+        </thead>
+        <tbody style="font-size: 0.6em; font-weight: 200; font-family: system-ui;">
+            <tr>
+                <td style="font-weight: 400; font-family: monospace;">Device</td>
+                <td style="color:#666">WebGLRenderingContext</td>
+                <td style="color:#666">GPUDevice, <br>GPUCanvasContext</td>
+                <td style="color:#666">VkDevice</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Buffers</td>
+                <td style="color:#666">gl.createBuffer</td>
+                <td style="color:#666">GPUBuffer</td>
+                <td style="color:#666">VkBuffer</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Textures</td>
+                <td style="color:#666">gl.createTexture</td>
+                <td style="color:#666">GPUTexture, <br>GPUTextureView</td>
+                <td style="color:#666">VkImage, <br>VkImageView</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Shaders</td>
+                <td style="color:#666">gl.createShader, <br>gl.shaderSource (GLSL)</td>
+                <td style="color:#666">GPUShaderModule <br>(WGSL)</td>
+                <td style="color:#666">VkShaderModule <br>(SPIR-V)</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Pipeline State</td>
+                <td style="color:red"><i class="xmark"></i>Implicit <br>(via GL state machine)</td>
+                <td style="color:#666">GPURenderPipeline, <br>GPUComputePipeline</td>
+                <td style="color:#666">VkPipeline, <br>VkPipelineLayout</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Bindings</td>
+                <td style="color:red"><i class="xmark"></i>Manual binding</td>
+                <td style="color:#666">GPUBindGroup, <br>GPUBindGroupLayout</td>
+                <td style="color:#666">VkDescriptorSet, <br>VkDescriptorSetLayout</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Command execution</td>
+                <td style="color:red"><i class="xmark"></i>Direct <br>(gl.draw...)</td>
+                <td style="color:#666">GPUCommandEncoder, <br>GPURenderPassEncoder</td>
+                <td style="color:#666">VkCommandBuffer</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 400; font-family: monospace">Command Submission</td>
+                <td style="color:red"><i class="xmark"></i>"Immediate" execution</td>
+                <td style="color:#666">GPUQueue</td>
+                <td style="color:#666">VkQueue</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section data-auto-animate>
+    <h2 class="title breadcrumb big">Programmable pipelines</h2>
+    <div class="container">
+        <div class="col1 bigger-bullets">
+            <p class="" style="font-size: 2em;">Graphics</p>
+            <ul>
+                <li class="fragment custom highlight-current" data-id="VertexT">Vertex Shader</li>
+                <li class="fragment custom highlight-current" data-id="FragmentT">Fragment Shader</li>
+            </ul>
+        </div>
+        <div class="col1 bigger-bullets">
+            <p class="" style="font-size: 2em;">Compute</p>
+            <ul>
+                <li class="fragment custom highlight-current">Compute Shader</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section data-auto-animate data-transition-speed="fast">
+    <div class="container">
+        <div class="col1 bigger-bullets">
+            <ul><li class="delist title" data-id="VertexT">Vertex Shader</li></ul>
+            <ul class="sub-list" style="font-size: 0.6em; line-height: 1.2em;">
+                <li>Executed once per vertex</li>
+                <li>Receives vertex attributes</li>
+                <li>Generally applies transformations</li>
+                <li>Outputs final vertex position <br>and other data to the fragment shader</li>
+            </ul>
+
+        </div>
+        <div class="col1 bigger-bullets">
+            <ul><li class="delist title" data-id="FragmentT">Fragment Shader</li></ul>
+            <ul class="sub-list" style="font-size: 0.6em; line-height: 1.1em;">
+                <li>Executed once per fragment ("pixel")</li>
+                <li>Receives interpolated data from vertex shader</li>
+                <li>Generally makes lighting calculations</li>
+                <li>Outputs final fragment color</li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="col1">
+            <img src="./media/anti_vertex.png" height="400px">
+        </div>
+        <div class="col1">
+            <img src="./media/anti_fragment.png" height="400px">
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title breadcrumb big">Graphics pipeline</h2>
+    <img src="./media/webgpu-draw-diagram-vertex-buffer.svg" style="filter: brightness(1.2) drop-shadow(10px 5px 6px #030303);" height="700px">
+</section>
+
+<section data-background-iframe="./demo.html" data-transition="fade" data-transition-speed="slow"
+    data-auto-animate>
+</section>
+
+<section>
+    <h2 class="title breadcrumb big">Compute shader</h2>
+    <div class="container">
+        <div class="col1">
+            <ul class="sub-list" style="font-size: 0.8em; line-height: 1.2em;">
+                <li>No fixed inputs</li>
+                <li>You define <span class="hint">workgroups</span> and <span class="hint">threads</span> to run arbitrary GPU code</li>
+                <li>Each thread executes the same compute shader, independently</li>
+                <li>Used for parallel data processing, image filters, particle updates, etc.</li>
+                <li>Outputs results to buffers or textures</li>
+            </ul>
+        </div>
+        <div class="col1">
+            <img src="./media/compute_shader.png">
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title breadcrumb big">Compute pipeline</h2>
+    <img src="./media/webgpu-simple-compute-diagram.svg" style="filter: brightness(1.2) drop-shadow(10px 5px 6px #030303);" height="400px">
+</section>
+
+<section data-background-iframe="./demos/birds.html" data-transition="fade" data-transition-speed="slow"
+    data-auto-animate>
+</section>
+
+
+<section data-background-iframe="./demos/cloth.html" data-transition="fade" data-transition-speed="slow"
+    data-auto-animate>
+</section>
+
+
+<section data-auto-animate>
+    <p>Which shading language should we use?</p>
+    <div>
+        <p data-id="shadingLangs">
+            <span class="fragment custom highlight-current">GLSL</span>,
+            <span class="fragment custom highlight-current"> HLSL</span>,
+            <span class="fragment custom highlight-current"> Cg</span>,
+            <span class="fragment custom highlight-current"> Slang</span>,
+            <span class="fragment custom highlight-current"> SPIR-V...</span>
+        </p>
+    </div>
+</section>
+
+<section data-auto-animate>
+    <div class="r-stack">
+        <img src="./media/standards_2x.png" style="filter: brightness(0.88) invert(1) brightness(0.80);">
+        <img src="./media/poop.webp" class="fragment fade-down">
+    </div>
+</section>

@@ -1,0 +1,121 @@
+<section>
+<h2>[ Hello Triangle ]</h2>
+<h1>Application Code</h1>
+</section>
+
+<section data-state="codejs">
+index.js
+<div class="container">
+
+<div class="col4">
+
+<pre style="font-size: 0.45em"><code data-trim class="language-javascript"
+    data-line-numbers="1-9|11-19|20-24|25-29|31-34|36-37|38-42|43-46|47-64|65-69|70|73-74|76|78-85,89|86-88|91|31-34">
+// Initialization
+const adapter = await navigator.gpu?.requestAdapter();
+const device = await adapter?.requestDevice();
+const context = canvas.getContext("webgpu");
+const canvasFmt = navigator.gpu.getPreferredCanvasFormat();
+context.configure({
+    device,
+    format: canvasFmt,
+});
+
+// Buffer
+const vertexData = new Float32Array([
+     0.0,  0.5, 0, 1,   // Position1 (x, y, z, w)
+       1,    0, 0, 1,   // Color1    (r, g, b, a)
+    -0.5, -0.5, 0, 1,   // Position2
+       0,    1, 0, 1,   // Color2
+     0.5, -0.5, 0, 1,   // Position3
+       0,    0, 1, 1,   // Color3
+]);
+const vertexBuffer = device.createBuffer({
+    size: vertexData.byteLength,
+    usage: GPUBufferUsage.VERTEX |
+           GPUBufferUsage.COPY_DST,
+});
+device.queue.writeBuffer(
+    vertexBuffer, 0,  // Buffer destination + offset
+    vertexData,   0,  // Data source + offset
+    vertexData.length // Size to copy
+);
+
+// Shader
+const shaderModule = device.createShaderModule({
+    code: shaderCodeString, // *More on this later*
+});
+
+// Pipeline
+const renderPipeline = device.createRenderPipeline({
+    primitive: {
+        topology: "triangle-list",
+        frontFace: "ccw",
+        cullMode: "back",
+    },
+    vertex: {
+        module: shaderModule,
+        entryPoint: "vertex_main",
+        buffers: [
+            { // Buffer slot 0 layout
+                arrayStride: 32,
+                stepMode: "vertex",
+                attributes: [
+                    { // Position
+                        shaderLocation: 0,
+                        offset: 0,
+                        format: "float32x4",
+                    },
+                    { // Color
+                        shaderLocation: 1,
+                        offset: 16,
+                        format: "float32x4"
+                    },
+                ]
+            }
+        ]
+    },
+    fragment: {
+        module: shaderModule,
+        entryPoint: "fragment_main",
+        targets: [{ format: canvasFmt }]
+    },
+    layout: "auto",
+});
+
+const render = () => {
+    requestAnimationFrame(render);
+
+    const commandEncoder = device.createCommandEncoder();
+
+    const passEncoder = commandEncoder.beginRenderPass({
+        colorAttachments: [{
+            clearValue: [0.0, 0.0, 0.0, 0.0],
+            loadOp: "clear",
+            storeOp: "store",
+            view: context.getCurrentTexture().createView(),
+        }]
+    });
+    passEncoder.setPipeline(renderPipeline);
+    passEncoder.setVertexBuffer(0, vertexBuffer);
+    passEncoder.draw(3);
+    passEncoder.end();
+
+    device.queue.submit([commandEncoder.finish()]);
+};
+
+render();
+</code></pre>
+</div>
+
+<div class="col2">
+    <canvas style="width: 100%; height: 90%; margin-top: 10%;"></canvas>
+    <script type="module">
+        import { triangle } from "./triangle.js";
+        triangle("codejs");
+    </script>
+</div>
+
+</div>
+
+</section>

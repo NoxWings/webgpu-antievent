@@ -1,0 +1,166 @@
+<section data-auto-animate>
+    <div class="container">
+        <div class="col1"></div>
+        <div class="col4">
+            <div class="shadow" data-id="intro">
+                <h4 class="font-light">Introduction to</h4>
+                <img data-id="intro-title" src="./media/webgpu-horizontal-responsive.svg" height="300" width="1000" style="margin: -40px 0px -70px 0px;"/>
+                <p class="font-superlight">Modern graphics and compute for the web</p>
+            </div>
+        </div>
+        <div class="col1"></div>
+    </div>
+</section>
+
+<section data-auto-animate>
+    <h2>What is <img data-id="intro-title" src="./media/webgpu-horizontal-responsive.svg" height="200" width="350" style="margin: -70px -25px -75px -35px;" />?</h2>
+    <ul>
+        <li class="fragment"><span class="hint">Modern</span> GPU API for the Web
+            <ul class="sub-list">
+                <li>Replacement for WebGL</li>
+                <li>Inspired by Vulkan, Metal, and DirectX 12</li>
+            </ul>
+        </li>
+        <li class="fragment"><span class="hint">Performant</span>, safe, and portable</li>
+        <li class="fragment"><span class="hint">Graphics</span> and <span class="hint">General-Purpose</span> GPU computation</li>
+    </ul>
+    <aside class="notes">
+        <p>WebGPU is the successor to WebGL but it is NOT related to it.</p>
+        <ul>
+            <li>WebGL --> Khronos Group</li>
+            <li>WebGPU --> w3c</li>
+        </ul>
+    </aside>
+</section>
+
+<section>
+    <h2 style="font-weight: 100; margin-left: -300px;">We had <b style="color: #5586a4">OpenGL</b></h2>
+    <h2 style="font-size: 2em; line-height: 0.6em;">➤</h2>
+    <h2 style="font-weight: 100; margin-left: 200px;">Now we have <b style="color: #952c24">Vulkan</b></h2>
+</section>
+
+<section>
+    <h2 style="font-weight: 100; margin-left: -300px;">If we already have <b style="color: #5586a4">WebGL</b></h2>
+    <h2 style="font-size: 2em; line-height: 0.6em;">➤</h2>
+    <h2 style="font-weight: 100; margin-left: 200px;">Why not <b style="color: #952c24">WebVulkan</b>?</h2>
+</section>
+
+<section>
+    <div style="overflow-y: scroll; overflow-x: hidden; max-height: 650px; position: absolute;">
+        <img src="./media/hello_triangle_code_size_ordered.jpg" style="filter: invert(1); padding: 0; margin: 0; width: 100%;">
+        <!-- OpenGL 1 -->
+        <div class="fragment fade-down scroll-into-view block-end" style="background-color: #F00; position: absolute; top: 150px; left: 35px; width: 190px; height: 12px;"></div>
+        <!-- OpenGL 3 -->
+        <div class="fragment fade-down scroll-into-view block-end" style="background-color: #F00; position: absolute; top: 390px; left: 235px; width: 190px; height: 12px;"></div>
+        <!-- DX9 -->
+        <div class="fragment fade-down scroll-into-view block-end" style="background-color: #F00; position: absolute; top: 140px; left: 430px; width: 190px; height: 12px;"></div>
+        <!-- DX11 -->
+        <div class="fragment fade-down scroll-into-view block-end" style="background-color: #F00; position: absolute; top: 350px; left: 625px; width: 190px; height: 12px;"></div>
+        <!-- DX12 -->
+        <div class="fragment fade-down scroll-into-view block-center" style="background-color: #F00; position: absolute; top: 1940px; left: 815px; width: 190px; height: 12px;"></div>
+        <!-- Vulkan -->
+        <div class="fragment fade-down scroll-into-view block-center" style="background-color: #F00; position: absolute; top: 3895px; left: 1075px; width: 190px; height: 12px;"></div>
+    </div>
+</section>
+
+<section data-auto-animate>
+    <p class="title breadcrumb big">Usability <span class="sub-list subtle">_ WebGPU vs WebGL</span></p>
+    <ul>
+        <li class="fragment">A bit <span class="">steeper learning curve</span> but <span class="">more control</span>
+        </li>
+        <li class="fragment"><span class="">More work upfront</span> but easier to manage</li>
+        <li class="fragment">Browser support: WebGPU ~75% / WebGL ~95%</li>
+        <li class="fragment">Popular alternatives
+            <ul class="sub-list">
+                <li>Graphics: <span class="hint subtle">Three.js</span>, Babylon.js, Unity* ...</li>
+                <li>ML/AI: <span class="hint subtle">TensorFlow</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <aside class="notes">
+        <p>Steeper Learning Curve - It exposes a low-level API similar to Vulkan or DirectX 12; not so beginner-friendly
+            or fast to
+            prototype with.
+        <ul class="sub-list">
+            <li>You need to understand some concepts earlier</li>
+            <li>Mid level abstraction - Much less involved than Vulkan, Dx12...</li>
+        </ul>
+        </p>
+        <p>More work upfront bit easier to manage
+        <ul class="sub-list">
+            <li>WebGPU won't guess what you meant (WebGL often does)</li>
+            <li>More Verbose - Requires setting up pipelines, layouts, and memory manually; a lot of work for simple
+                results.</li>
+            <li>That also means it is more predictable</li>
+        </ul>
+        </p>
+        <p>Limited Browser Support - Still not universally supported across all major browsers and platforms.</p>
+        <p>Libraries - Libraries like Three.js, Babylon.js, or game engines already abstract WebGPU for you.</p>
+        <p>Either way what I'm going to tell you is still relevant as it is usually useful getting to know the internals
+            when you
+            need to.</p>
+    </aside>
+</section>
+
+<section>
+    <p class="title breadcrumb big">Usability <span class="sub-list subtle">_ WebGPU vs WebGL</span></p>
+    <p style="margin-left: -300px;"><span class="hint">WebGL</span> is easy to start and hard to scale</p>
+    <p style="font-size: 2em; line-height: 0.6em;">➤</p>
+    <p style="margin-left: 200px;"><span class="hint">WebGPU</span> is hard to start but easy to grow</p>
+</section>
+
+<!-- <section data-auto-animate>
+    <p data-id="reason" class="title center big"><span style="color: #dd2222;">Disclaimers</span> about WebGPU</h2>
+</section> -->
+<section data-auto-animate>
+    <p class="title breadcrumb big">Capabilities <span class="sub-list subtle">_ WebGPU vs WebGL</span></p>
+    <ul>
+        <li data-id="webgl" class="fragment">Better <span class="hint">performance</span>, <span class="hint">flexibility</span> and
+            <span class="hint">power efficiency</span> than WebGL</li>
+        <li style="visibility: hidden;"></span></li>
+        <li style="visibility: hidden;"></span></li>
+        <li style="visibility: hidden;"></span></li>
+        <li style="visibility: hidden;"></span></li>
+    </ul>
+</section>
+
+<section data-transition="fade" data-transition-speed="slow" data-auto-animate>
+    <p class="title breadcrumb big">Capabilities <span class="sub-list subtle">_ WebGPU vs WebGL</span></p>
+    <div class="r-stack">
+        <div>
+            <ul>
+                <li data-id="webgl"><span class="hint subtle">Better</span> than WebGL</li>
+                <li class="fragment">More <span class="hint subtle">direct control</span> over the GPU</li>
+                <li class="fragment"><span class="hint subtle">GPGPU</span> - General-Purpose computing</span></li>
+                <li class="fragment">Closer to what actual engines do</li>
+                <li class="fragment"><span class="hint">Mining</span> <i class="bitcoin x2" style="margin-bottom: -15px;"></i> on your own botnet?</li>
+            </ul>
+        </div>
+        <div>
+            <img class="fragment" src="./media/stonks.webp"
+                style="height: 120%; width: 120%; max-height: 120%; max-width: 120%; transform: translateX(-4%);">
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Now seriously...</h2>
+</section>
+
+<section data-auto-animate>
+    <h2 data-id="reason">It's The Future™<sup style="font-size: 0.5em; color:gray">(Trust Me)</sup> </h2>
+</section>
+
+<section data-auto-animate data-state="cube">
+    <h2 data-id="reason">It's The Future™<sup style="font-size: 0.5em; color:gray">(Trust Me)</sup> </h2>
+    <canvas width=500 height=300></canvas>
+    <script type="module">
+        import { cube } from "./cube.js";
+        cube("cube");
+    </script>
+</section>
+
+<section data-background-iframe="./demos/vfx.html" data-transition="fade" data-transition-speed="slow" data-auto-animate>
+    <h2 class="fragment fade-out" data-id="reason">It's The Future™<sup style="font-size: 0.5em; color:gray">(Trust Me)</sup> </h2>
+</section>
